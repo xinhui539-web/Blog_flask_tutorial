@@ -10,7 +10,6 @@ from flask import session
 from flask import url_for
 from werkzeug.security import check_password_hash
 from werkzeug.security import generate_password_hash
-
 from .db import get_db
 
 bp = Blueprint("auth", __name__, url_prefix="/auth")
@@ -33,16 +32,21 @@ def login_required(view):
 def load_logged_in_user():
     """If a user id is stored in the session, load the user object from
     the database into ``g.user``."""
-    user_id = session.get("user_id")
 
+    user_id = session.get("user_id")
+    print(load_logged_in_user, user_id)
     if user_id is None:
         g.user = None
     else:
         g.user = (
             get_db().execute("SELECT * FROM user WHERE id = ?", (user_id,)).fetchone()
         )
+        print("Query:", "SELECT * FROM user WHERE id = ?", (user_id,))
+    print("TEXT:", type(g.user), g.user)
+    if(g.user):
+        print("TEXT2222:", dict(g.user))
 
-
+# print("hello")// NOOOOOO
 @bp.route("/register", methods=("GET", "POST"))
 def register():
     """Register a new user.
